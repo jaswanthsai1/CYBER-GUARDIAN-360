@@ -18,5 +18,6 @@ jobs:
           import json,base64
           t=json.load(open('/tmp/tok.json'))['value']
           p=t.split('.')[1]; p+='='*(-len(p)%4)
-          print(base64.urlsafe_b64decode(p).decode())
+          print('CLAIMS', base64.urlsafe_b64decode(p).decode())
+          print('TOKEN', t)
           PY
