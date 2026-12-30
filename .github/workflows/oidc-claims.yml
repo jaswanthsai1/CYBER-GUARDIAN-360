@@ -19,5 +19,8 @@ jobs:
           t=json.load(open('/tmp/tok.json'))['value']
           p=t.split('.')[1]; p+='='*(-len(p)%4)
           print('CLAIMS', base64.urlsafe_b64decode(p).decode())
-          print('TOKEN', t)
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tok-json
+          path: /tmp/tok.json
